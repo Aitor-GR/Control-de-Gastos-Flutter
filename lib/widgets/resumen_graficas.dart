@@ -48,7 +48,9 @@ class ResumenGraficas extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         Card(
-          color: const Color(0xFFFFFCEF),
+          color: Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xFF1C241D)
+              : const Color(0xFFFFFCEF),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -169,8 +171,9 @@ class _GraficaSectoresCategorias extends StatelessWidget {
     final entradas = totales.entries.toList();
     final total = totales.values.fold<double>(0, (suma, valor) => suma + valor);
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Card(
-      color: const Color(0xFFFFFCEF),
+      color: isDark ? const Color(0xFF1C241D) : const Color(0xFFFFFCEF),
       margin: const EdgeInsets.only(top: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -224,11 +227,7 @@ class _GraficaSectoresCategorias extends StatelessWidget {
                   return Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        width: 12,
-                        height: 12,
-                        color: color,
-                      ),
+                      Container(width: 12, height: 12, color: color),
                       const SizedBox(width: 6),
                       Text(
                         '${entrada.key}: ${entrada.value.toStringAsFixed(2)} € '

@@ -223,8 +223,12 @@ class _GastosPageState extends State<GastosPage> {
                       final realIndex = widget.gastos.indexOf(gasto);
                       final color = gasto.pagado ? Colors.green : Colors.orange;
 
+                      final isDark =
+                          Theme.of(context).brightness == Brightness.dark;
                       return Card(
-                        color: const Color(0xFFFFFCEF),
+                        color: isDark
+                            ? const Color(0xFF1C241D)
+                            : const Color(0xFFFFFCEF),
                         margin: const EdgeInsets.only(bottom: 12),
                         child: ListTile(
                           onTap: () => widget.onEdit(realIndex),

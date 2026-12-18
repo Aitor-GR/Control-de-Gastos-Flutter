@@ -113,6 +113,14 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = isDark ? const Color(0xFFD4A72C) : const Color(0xFF355B43);
+    final cardColor = isDark
+        ? const Color(0xFF1C241D)
+        : const Color(0xFFFFFCEF);
+    final borderColor = isDark
+        ? const Color(0xFF8C782C)
+        : const Color(0xFFC9A96E);
     final tipo = widget.esIngreso ? 'ingreso' : 'gasto';
     final tipoCapitalizado = widget.esIngreso ? 'Ingreso' : 'Gasto';
     final estado = widget.esIngreso ? 'Cobrado' : 'Pagado';
@@ -181,42 +189,41 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
             ),
             const SizedBox(height: 16),
             ListTile(
-              tileColor: const Color(0xFFFFFCEF),
+              tileColor: cardColor,
               shape: RoundedRectangleBorder(
-                side: const BorderSide(color: Color(0xFFC9A96E), width: 1.5),
+                side: BorderSide(color: borderColor, width: 1.5),
                 borderRadius: BorderRadius.circular(18),
               ),
-              leading: const Icon(
-                Icons.calendar_today,
-                color: Color(0xFF355B43),
-              ),
-              title: const Text(
+              leading: Icon(Icons.calendar_today, color: accent),
+              title: Text(
                 'Fecha',
-                style: TextStyle(
-                  color: Color(0xFF355B43),
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(color: accent, fontWeight: FontWeight.bold),
               ),
               subtitle: Text(
                 '${_fecha.day}/${_fecha.month}/${_fecha.year}',
-                style: const TextStyle(color: Color(0xFF7A6248)),
+                style: TextStyle(
+                  color: isDark
+                      ? const Color(0xFFE4D7B9)
+                      : const Color(0xFF7A6248),
+                ),
               ),
               trailing: IconButton(
                 icon: const Icon(Icons.edit_calendar),
-                color: const Color(0xFF78A64B),
+                color: isDark
+                    ? const Color(0xFFD4A72C)
+                    : const Color(0xFF78A64B),
                 onPressed: _seleccionarFecha,
               ),
             ),
             CheckboxListTile(
               title: Text(
                 estado,
-                style: const TextStyle(
-                  color: Color(0xFF355B43),
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(color: accent, fontWeight: FontWeight.bold),
               ),
-              activeColor: const Color(0xFF78A64B),
-              checkColor: Colors.white,
+              activeColor: isDark
+                  ? const Color(0xFFD4A72C)
+                  : const Color(0xFF78A64B),
+              checkColor: isDark ? const Color(0xFF17110A) : Colors.white,
               value: _completado,
               onChanged: (valor) {
                 setState(() {
@@ -229,8 +236,12 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFD9B44A),
-                  foregroundColor: const Color(0xFF1F402E),
+                  backgroundColor: isDark
+                      ? const Color(0xFFD4A72C)
+                      : const Color(0xFFD9B44A),
+                  foregroundColor: isDark
+                      ? const Color(0xFF17110A)
+                      : const Color(0xFF1F402E),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
                     fontSize: 16,
@@ -239,7 +250,7 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(24),
-                    side: const BorderSide(color: Color(0xFFC9A96E), width: 2),
+                    side: BorderSide(color: borderColor, width: 2),
                   ),
                 ),
                 onPressed: _guardar,

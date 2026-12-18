@@ -107,9 +107,108 @@ class _MyAppState extends State<MyApp> {
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: forestGreen,
-          brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF0B100C),
+        canvasColor: const Color(0xFF151B16),
+        primaryColor: const Color(0xFFD4A72C),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFFD4A72C),
+          onPrimary: Color(0xFF17110A),
+          secondary: Color(0xFF9A2F25),
+          onSecondary: Color(0xFFF7EBD0),
+          surface: Color(0xFF151B16),
+          onSurface: Color(0xFFF2E7C9),
+          surfaceContainerHighest: Color(0xFF222B23),
+          error: Color(0xFFE05A4F),
+          onError: Color(0xFF120706),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF171E18),
+          foregroundColor: Color(0xFFF2E7C9),
+          elevation: 0,
+          centerTitle: true,
+        ),
+        cardTheme: const CardThemeData(
+          color: Color(0xFF1C241D),
+          elevation: 2,
+          margin: EdgeInsets.all(0),
+        ),
+        textTheme: ThemeData.dark().textTheme.apply(
+          bodyColor: const Color(0xFFF2E7C9),
+          displayColor: const Color(0xFFD4A72C),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFF222B23),
+          hintStyle: const TextStyle(color: Color(0xFFC8BA9B)),
+          labelStyle: const TextStyle(color: Color(0xFFE0CF9B)),
+          floatingLabelStyle: const TextStyle(
+            color: Color(0xFFD4A72C),
+            fontWeight: FontWeight.bold,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Color(0xFF8C782C), width: 1.5),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Color(0xFFD4A72C), width: 2),
+            borderRadius: BorderRadius.circular(18),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFD4A72C),
+            foregroundColor: const Color(0xFF17110A),
+            textStyle: const TextStyle(fontWeight: FontWeight.bold),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFFF2E7C9),
+            side: const BorderSide(color: Color(0xFFD4A72C)),
+          ),
+        ),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: Color(0xFF171E18),
+          selectedItemColor: Color(0xFFD4A72C),
+          unselectedItemColor: Color(0xFFC8BA9B),
+        ),
+        checkboxTheme: const CheckboxThemeData(
+          fillColor: WidgetStatePropertyAll(Color(0xFF9A2F25)),
+          checkColor: WidgetStatePropertyAll(Color(0xFFF7EBD0)),
+        ),
+        dividerTheme: const DividerThemeData(color: Color(0xFF5B4A25)),
+        snackBarTheme: const SnackBarThemeData(
+          backgroundColor: Color(0xFF2A2118),
+          contentTextStyle: TextStyle(
+            color: Color(0xFFF7EBD0),
+            fontWeight: FontWeight.w600,
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+        switchTheme: SwitchThemeData(
+          thumbColor: const WidgetStatePropertyAll(Color(0xFFF2E7C9)),
+          trackColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return const Color(0xFFD4A72C);
+            }
+            return const Color(0xFF4A5049);
+          }),
+        ),
+        popupMenuTheme: const PopupMenuThemeData(
+          color: Color(0xFF222B23),
+          textStyle: TextStyle(color: Color(0xFFF2E7C9)),
+        ),
+        dialogTheme: const DialogThemeData(
+          backgroundColor: Color(0xFF1C241D),
+          titleTextStyle: TextStyle(
+            color: Color(0xFFF2E7C9),
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
+          contentTextStyle: TextStyle(color: Color(0xFFE4D7B9)),
         ),
       ),
       themeMode: _modoOscuro ? ThemeMode.dark : ThemeMode.light,
@@ -287,6 +386,10 @@ class _InicioPageState extends State<InicioPage> {
   }
 
   Widget _buildBody() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final ganondorfGold = const Color(0xFFD4A72C);
+    final ganondorfMuted = const Color(0xFFE4D7B9);
+
     return switch (_selectedIndex) {
       0 => Center(
         child: SingleChildScrollView(
@@ -295,27 +398,30 @@ class _InicioPageState extends State<InicioPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const SizedBox(height: 20),
-              const Icon(
+              Icon(
                 Icons.account_balance_wallet,
                 size: 80,
-                color: Color(0xFF355B43),
+                color: isDark ? ganondorfGold : const Color(0xFF355B43),
               ),
               const SizedBox(height: 30),
-              const Text(
+              Text(
                 'Bienvenido',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF355B43),
+                  color: isDark ? ganondorfGold : const Color(0xFF355B43),
                   letterSpacing: 1.5,
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Gestiona tus gastos personales\n'
                 'de forma sencilla y eficiente.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, color: Color(0xFF7A6248)),
+                style: TextStyle(
+                  fontSize: 20,
+                  color: isDark ? ganondorfMuted : const Color(0xFF7A6248),
+                ),
               ),
               const SizedBox(height: 50),
               Image.asset(
@@ -346,6 +452,7 @@ class _InicioPageState extends State<InicioPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -384,8 +491,12 @@ class _InicioPageState extends State<InicioPage> {
             ? FloatingActionButton(
                 onPressed: () =>
                     _crearMovimiento(esIngreso: _selectedIndex == 1),
-                backgroundColor: const Color(0xFF355B43),
-                foregroundColor: Colors.white,
+                backgroundColor: isDark
+                    ? const Color(0xFFD4A72C)
+                    : const Color(0xFF355B43),
+                foregroundColor: isDark
+                    ? const Color(0xFF17110A)
+                    : Colors.white,
                 tooltip: _selectedIndex == 1 ? 'Nuevo ingreso' : 'Nuevo gasto',
                 child: const Icon(Icons.add),
               )

@@ -28,7 +28,9 @@ class ResumenPage extends StatelessWidget {
         Column(
           children: [
             Card(
-              color: const Color(0xFF355B43),
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xFF9A2F25)
+                  : const Color(0xFF355B43),
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -84,14 +86,16 @@ class ResumenPage extends StatelessWidget {
                             ? Colors.green
                             : Colors.orange;
 
+                        final isDark =
+                            Theme.of(context).brightness == Brightness.dark;
                         return Card(
-                          color: const Color(0xFFFFFCEF),
+                          color: isDark
+                              ? const Color(0xFF1C241D)
+                              : const Color(0xFFFFFCEF),
                           margin: const EdgeInsets.only(bottom: 12),
                           child: ListTile(
                             leading: Icon(
-                              esIngreso
-                                  ? Icons.south_west
-                                  : Icons.north_east,
+                              esIngreso ? Icons.south_west : Icons.north_east,
                               color: esIngreso
                                   ? const Color(0xFF355B43)
                                   : const Color(0xFFB65C43),
