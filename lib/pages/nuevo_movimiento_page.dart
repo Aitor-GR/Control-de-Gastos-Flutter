@@ -114,12 +114,12 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = isDark ? const Color(0xFFD4A72C) : const Color(0xFF355B43);
+    final accent = isDark ? const Color(0xFFFFA45E) : const Color(0xFF355B43);
     final cardColor = isDark
-        ? const Color(0xFF1C241D)
+        ? const Color(0xFF251820)
         : const Color(0xFFFFFCEF);
     final borderColor = isDark
-        ? const Color(0xFF8C782C)
+        ? const Color(0xFFA53A4C)
         : const Color(0xFFC9A96E);
     final tipo = widget.esIngreso ? 'ingreso' : 'gasto';
     final tipoCapitalizado = widget.esIngreso ? 'Ingreso' : 'Gasto';
@@ -203,14 +203,14 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
                 '${_fecha.day}/${_fecha.month}/${_fecha.year}',
                 style: TextStyle(
                   color: isDark
-                      ? const Color(0xFFE4D7B9)
+                      ? const Color(0xFFF0D8D2)
                       : const Color(0xFF7A6248),
                 ),
               ),
               trailing: IconButton(
                 icon: const Icon(Icons.edit_calendar),
                 color: isDark
-                    ? const Color(0xFFD4A72C)
+                    ? const Color(0xFFFFA45E)
                     : const Color(0xFF78A64B),
                 onPressed: _seleccionarFecha,
               ),
@@ -221,9 +221,9 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
                 style: TextStyle(color: accent, fontWeight: FontWeight.bold),
               ),
               activeColor: isDark
-                  ? const Color(0xFFD4A72C)
+                  ? const Color(0xFFC3394D)
                   : const Color(0xFF78A64B),
-              checkColor: isDark ? const Color(0xFF17110A) : Colors.white,
+              checkColor: Colors.white,
               value: _completado,
               onChanged: (valor) {
                 setState(() {
@@ -237,10 +237,10 @@ class _NuevoMovimientoPageState extends State<NuevoMovimientoPage> {
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: isDark
-                      ? const Color(0xFFD4A72C)
+                      ? const Color(0xFFFF8A3D)
                       : const Color(0xFFD9B44A),
                   foregroundColor: isDark
-                      ? const Color(0xFF17110A)
+                      ? const Color(0xFF24100A)
                       : const Color(0xFF1F402E),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(

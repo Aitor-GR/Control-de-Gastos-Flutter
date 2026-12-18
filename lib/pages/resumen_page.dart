@@ -29,7 +29,7 @@ class ResumenPage extends StatelessWidget {
           children: [
             Card(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? const Color(0xFF9A2F25)
+                  ? const Color(0xFF8F263A)
                   : const Color(0xFF355B43),
               margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: Padding(
@@ -82,23 +82,28 @@ class ResumenPage extends StatelessWidget {
                         final movimiento = movimientos[index];
                         final esIngreso = movimiento is Ingreso;
                         final completado = movimiento.completado;
-                        final estadoColor = completado
-                            ? Colors.green
-                            : Colors.orange;
-
                         final isDark =
                             Theme.of(context).brightness == Brightness.dark;
+                        final estadoColor = completado
+                            ? (isDark ? const Color(0xFF73D6A3) : Colors.green)
+                            : (isDark
+                                  ? const Color(0xFFFFB45F)
+                                  : Colors.orange);
                         return Card(
                           color: isDark
-                              ? const Color(0xFF1C241D)
+                              ? const Color(0xFF251820)
                               : const Color(0xFFFFFCEF),
                           margin: const EdgeInsets.only(bottom: 12),
                           child: ListTile(
                             leading: Icon(
                               esIngreso ? Icons.south_west : Icons.north_east,
                               color: esIngreso
-                                  ? const Color(0xFF355B43)
-                                  : const Color(0xFFB65C43),
+                                  ? (isDark
+                                        ? const Color(0xFFFFA45E)
+                                        : const Color(0xFF355B43))
+                                  : (isDark
+                                        ? const Color(0xFFFF7777)
+                                        : const Color(0xFFB65C43)),
                             ),
                             title: Text(
                               movimiento.descripcion,
@@ -146,8 +151,12 @@ class ResumenPage extends StatelessWidget {
                               '${movimiento.importe.toStringAsFixed(2)} €',
                               style: TextStyle(
                                 color: esIngreso
-                                    ? const Color(0xFF355B43)
-                                    : const Color(0xFFB65C43),
+                                    ? (isDark
+                                          ? const Color(0xFFFFA45E)
+                                          : const Color(0xFF355B43))
+                                    : (isDark
+                                          ? const Color(0xFFFF7777)
+                                          : const Color(0xFFB65C43)),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

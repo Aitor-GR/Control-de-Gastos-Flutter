@@ -107,57 +107,59 @@ class _MyAppState extends State<MyApp> {
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0B100C),
-        canvasColor: const Color(0xFF151B16),
-        primaryColor: const Color(0xFFD4A72C),
+        scaffoldBackgroundColor: const Color(0xFF100B10),
+        canvasColor: const Color(0xFF20151B),
+        primaryColor: const Color(0xFFFF8A3D),
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFFD4A72C),
-          onPrimary: Color(0xFF17110A),
-          secondary: Color(0xFF9A2F25),
-          onSecondary: Color(0xFFF7EBD0),
-          surface: Color(0xFF151B16),
-          onSurface: Color(0xFFF2E7C9),
-          surfaceContainerHighest: Color(0xFF222B23),
-          error: Color(0xFFE05A4F),
-          onError: Color(0xFF120706),
+          primary: Color(0xFFFF8A3D),
+          onPrimary: Color(0xFF24100A),
+          secondary: Color(0xFFC3394D),
+          onSecondary: Color(0xFFFFF0E8),
+          tertiary: Color(0xFF9B628E),
+          onTertiary: Color(0xFF1D101A),
+          surface: Color(0xFF20151B),
+          onSurface: Color(0xFFFFF0E8),
+          surfaceContainerHighest: Color(0xFF35232D),
+          error: Color(0xFFFF6B64),
+          onError: Color(0xFF250807),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF171E18),
-          foregroundColor: Color(0xFFF2E7C9),
+          backgroundColor: Color(0xFF1A0F16),
+          foregroundColor: Color(0xFFFFF0E8),
           elevation: 0,
           centerTitle: true,
         ),
         cardTheme: const CardThemeData(
-          color: Color(0xFF1C241D),
+          color: Color(0xFF251820),
           elevation: 2,
           margin: EdgeInsets.all(0),
         ),
         textTheme: ThemeData.dark().textTheme.apply(
-          bodyColor: const Color(0xFFF2E7C9),
-          displayColor: const Color(0xFFD4A72C),
+          bodyColor: const Color(0xFFFFF0E8),
+          displayColor: const Color(0xFFFFA45E),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: const Color(0xFF222B23),
-          hintStyle: const TextStyle(color: Color(0xFFC8BA9B)),
-          labelStyle: const TextStyle(color: Color(0xFFE0CF9B)),
+          fillColor: const Color(0xFF30212A),
+          hintStyle: const TextStyle(color: Color(0xFFD7C2C5)),
+          labelStyle: const TextStyle(color: Color(0xFFF0D8D2)),
           floatingLabelStyle: const TextStyle(
-            color: Color(0xFFD4A72C),
+            color: Color(0xFFFFA45E),
             fontWeight: FontWeight.bold,
           ),
           enabledBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Color(0xFF8C782C), width: 1.5),
+            borderSide: const BorderSide(color: Color(0xFFA53A4C), width: 1.5),
             borderRadius: BorderRadius.circular(18),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Color(0xFFD4A72C), width: 2),
+            borderSide: const BorderSide(color: Color(0xFFFF8A3D), width: 2),
             borderRadius: BorderRadius.circular(18),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFD4A72C),
-            foregroundColor: const Color(0xFF17110A),
+            backgroundColor: const Color(0xFFFF8A3D),
+            foregroundColor: const Color(0xFF24100A),
             textStyle: const TextStyle(fontWeight: FontWeight.bold),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
@@ -166,49 +168,49 @@ class _MyAppState extends State<MyApp> {
         ),
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFFF2E7C9),
-            side: const BorderSide(color: Color(0xFFD4A72C)),
+            foregroundColor: const Color(0xFFFFF0E8),
+            side: const BorderSide(color: Color(0xFFFF8A3D)),
           ),
         ),
         bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-          backgroundColor: Color(0xFF171E18),
-          selectedItemColor: Color(0xFFD4A72C),
-          unselectedItemColor: Color(0xFFC8BA9B),
+          backgroundColor: Color(0xFF1A0F16),
+          selectedItemColor: Color(0xFFFFA45E),
+          unselectedItemColor: Color(0xFFD7C2C5),
         ),
         checkboxTheme: const CheckboxThemeData(
-          fillColor: WidgetStatePropertyAll(Color(0xFF9A2F25)),
-          checkColor: WidgetStatePropertyAll(Color(0xFFF7EBD0)),
+          fillColor: WidgetStatePropertyAll(Color(0xFFC3394D)),
+          checkColor: WidgetStatePropertyAll(Color(0xFFFFF0E8)),
         ),
-        dividerTheme: const DividerThemeData(color: Color(0xFF5B4A25)),
+        dividerTheme: const DividerThemeData(color: Color(0xFF63303E)),
         snackBarTheme: const SnackBarThemeData(
-          backgroundColor: Color(0xFF2A2118),
+          backgroundColor: Color(0xFF38202A),
           contentTextStyle: TextStyle(
-            color: Color(0xFFF7EBD0),
+            color: Color(0xFFFFF0E8),
             fontWeight: FontWeight.w600,
           ),
           behavior: SnackBarBehavior.floating,
         ),
         switchTheme: SwitchThemeData(
-          thumbColor: const WidgetStatePropertyAll(Color(0xFFF2E7C9)),
+          thumbColor: const WidgetStatePropertyAll(Color(0xFFFFF0E8)),
           trackColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {
-              return const Color(0xFFD4A72C);
+              return const Color(0xFFC3394D);
             }
-            return const Color(0xFF4A5049);
+            return const Color(0xFF5A424B);
           }),
         ),
         popupMenuTheme: const PopupMenuThemeData(
-          color: Color(0xFF222B23),
-          textStyle: TextStyle(color: Color(0xFFF2E7C9)),
+          color: Color(0xFF30212A),
+          textStyle: TextStyle(color: Color(0xFFFFF0E8)),
         ),
         dialogTheme: const DialogThemeData(
-          backgroundColor: Color(0xFF1C241D),
+          backgroundColor: Color(0xFF251820),
           titleTextStyle: TextStyle(
-            color: Color(0xFFF2E7C9),
+            color: Color(0xFFFFF0E8),
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
-          contentTextStyle: TextStyle(color: Color(0xFFE4D7B9)),
+          contentTextStyle: TextStyle(color: Color(0xFFF0D8D2)),
         ),
       ),
       themeMode: _modoOscuro ? ThemeMode.dark : ThemeMode.light,
@@ -387,8 +389,8 @@ class _InicioPageState extends State<InicioPage> {
 
   Widget _buildBody() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final ganondorfGold = const Color(0xFFD4A72C);
-    final ganondorfMuted = const Color(0xFFE4D7B9);
+    final ganondorfEmber = const Color(0xFFFFA45E);
+    final ganondorfMuted = const Color(0xFFF0D8D2);
 
     return switch (_selectedIndex) {
       0 => Center(
@@ -401,7 +403,7 @@ class _InicioPageState extends State<InicioPage> {
               Icon(
                 Icons.account_balance_wallet,
                 size: 80,
-                color: isDark ? ganondorfGold : const Color(0xFF355B43),
+                color: isDark ? ganondorfEmber : const Color(0xFF355B43),
               ),
               const SizedBox(height: 30),
               Text(
@@ -409,7 +411,7 @@ class _InicioPageState extends State<InicioPage> {
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: isDark ? ganondorfGold : const Color(0xFF355B43),
+                  color: isDark ? ganondorfEmber : const Color(0xFF355B43),
                   letterSpacing: 1.5,
                 ),
               ),
@@ -425,7 +427,9 @@ class _InicioPageState extends State<InicioPage> {
               ),
               const SizedBox(height: 50),
               Image.asset(
-                'assests/images/logoinicio.png',
+                isDark
+                    ? 'assests/images/red_rupee.png'
+                    : 'assests/images/green_rupee.png',
                 width: 180,
                 height: 180,
                 fit: BoxFit.cover,
@@ -492,10 +496,10 @@ class _InicioPageState extends State<InicioPage> {
                 onPressed: () =>
                     _crearMovimiento(esIngreso: _selectedIndex == 1),
                 backgroundColor: isDark
-                    ? const Color(0xFFD4A72C)
+                    ? const Color(0xFFFF8A3D)
                     : const Color(0xFF355B43),
                 foregroundColor: isDark
-                    ? const Color(0xFF17110A)
+                    ? const Color(0xFF24100A)
                     : Colors.white,
                 tooltip: _selectedIndex == 1 ? 'Nuevo ingreso' : 'Nuevo gasto',
                 child: const Icon(Icons.add),

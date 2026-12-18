@@ -49,7 +49,7 @@ class ResumenGraficas extends StatelessWidget {
       children: [
         Card(
           color: Theme.of(context).brightness == Brightness.dark
-              ? const Color(0xFF1C241D)
+              ? const Color(0xFF251820)
               : const Color(0xFFFFFCEF),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -112,7 +112,11 @@ class ResumenGraficas extends StatelessWidget {
                           barRods: [
                             BarChartRodData(
                               toY: totalIngresos,
-                              color: Colors.green,
+                              color:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? const Color(0xFFFF8A3D)
+                                  : Colors.green,
                               width: 42,
                             ),
                           ],
@@ -122,7 +126,11 @@ class ResumenGraficas extends StatelessWidget {
                           barRods: [
                             BarChartRodData(
                               toY: totalGastos,
-                              color: Colors.red,
+                              color:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? const Color(0xFFC3394D)
+                                  : Colors.red,
                               width: 42,
                             ),
                           ],
@@ -157,7 +165,7 @@ class _GraficaSectoresCategorias extends StatelessWidget {
   final String titulo;
   final Map<String, double> totales;
 
-  static const _colores = [
+  static const _coloresClaros = [
     Color(0xFF355B43),
     Color(0xFFC9A96E),
     Color(0xFFB65C43),
@@ -172,8 +180,18 @@ class _GraficaSectoresCategorias extends StatelessWidget {
     final total = totales.values.fold<double>(0, (suma, valor) => suma + valor);
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colores = isDark
+        ? const [
+            Color(0xFFFF8A3D),
+            Color(0xFFC3394D),
+            Color(0xFF9B628E),
+            Color(0xFFFFB45F),
+            Color(0xFFE9859A),
+            Color(0xFFFFD1B3),
+          ]
+        : _coloresClaros;
     return Card(
-      color: isDark ? const Color(0xFF1C241D) : const Color(0xFFFFFCEF),
+      color: isDark ? const Color(0xFF251820) : const Color(0xFFFFFCEF),
       margin: const EdgeInsets.only(top: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -199,7 +217,7 @@ class _GraficaSectoresCategorias extends StatelessWidget {
                     sections: List.generate(entradas.length, (index) {
                       final entrada = entradas[index];
                       final porcentaje = entrada.value / total * 100;
-                      final color = _colores[index % _colores.length];
+                      final color = colores[index % colores.length];
 
                       return PieChartSectionData(
                         value: entrada.value,
@@ -221,7 +239,7 @@ class _GraficaSectoresCategorias extends StatelessWidget {
                 runSpacing: 8,
                 children: List.generate(entradas.length, (index) {
                   final entrada = entradas[index];
-                  final color = _colores[index % _colores.length];
+                  final color = colores[index % colores.length];
                   final porcentaje = entrada.value / total * 100;
 
                   return Row(

@@ -221,13 +221,14 @@ class _GastosPageState extends State<GastosPage> {
                     itemBuilder: (context, index) {
                       final gasto = gastosFiltrados[index];
                       final realIndex = widget.gastos.indexOf(gasto);
-                      final color = gasto.pagado ? Colors.green : Colors.orange;
-
                       final isDark =
                           Theme.of(context).brightness == Brightness.dark;
+                      final color = gasto.pagado
+                          ? (isDark ? const Color(0xFF73D6A3) : Colors.green)
+                          : (isDark ? const Color(0xFFFFB45F) : Colors.orange);
                       return Card(
                         color: isDark
-                            ? const Color(0xFF1C241D)
+                            ? const Color(0xFF251820)
                             : const Color(0xFFFFFCEF),
                         margin: const EdgeInsets.only(bottom: 12),
                         child: ListTile(

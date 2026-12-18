@@ -11,6 +11,37 @@ import 'package:material_ui/material_ui.dart';
 import 'package:garciarosendo/main.dart';
 
 void main() {
+  testWidgets('El logo de inicio cambia junto con el tema', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    final logoClaro = tester.widget<Image>(find.byType(Image));
+    expect(
+      (logoClaro.image as AssetImage).assetName,
+      'assests/images/green_rupee.png',
+    );
+
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    final logoOscuro = tester.widget<Image>(find.byType(Image));
+    expect(
+      (logoOscuro.image as AssetImage).assetName,
+      'assests/images/red_rupee.png',
+    );
+  });
+
   testWidgets(
     'La navegación ofrece las cinco secciones y permite crear un gasto',
     (WidgetTester tester) async {

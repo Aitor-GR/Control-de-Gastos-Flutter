@@ -60,7 +60,8 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assests/images/logoinicio.png
+    - assests/images/green_rupee.png
+    - assests/images/red_rupee.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
