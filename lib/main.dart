@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 import 'models/movimiento.dart';
+import 'pages/ajustes_page.dart';
 import 'pages/gastos_page.dart';
 import 'pages/ingresos_page.dart';
 import 'pages/nuevo_movimiento_page.dart';
@@ -10,8 +12,19 @@ void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  bool _modoOscuro = false;
+
+  void _cambiarModoOscuro(bool valor) {
+    setState(() => _modoOscuro = valor);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,13 +104,32 @@ class MyApp extends StatelessWidget {
           behavior: SnackBarBehavior.floating,
         ),
       ),
-      home: const InicioPage(),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: forestGreen,
+          brightness: Brightness.dark,
+        ),
+      ),
+      themeMode: _modoOscuro ? ThemeMode.dark : ThemeMode.light,
+      home: InicioPage(
+        modoOscuro: _modoOscuro,
+        onCambiarModoOscuro: _cambiarModoOscuro,
+      ),
     );
   }
 }
 
 class InicioPage extends StatefulWidget {
-  const InicioPage({super.key});
+  const InicioPage({
+    required this.modoOscuro,
+    required this.onCambiarModoOscuro,
+    super.key,
+  });
+
+  final bool modoOscuro;
+  final ValueChanged<bool> onCambiarModoOscuro;
 
   @override
   State<InicioPage> createState() => _InicioPageState();
@@ -107,6 +139,105 @@ class _InicioPageState extends State<InicioPage> {
   int _selectedIndex = 0;
   final List<Ingreso> _ingresos = [];
   final List<Gasto> _gastos = [];
+
+  void _cargarDatosPrueba() {
+    setState(() {
+      _ingresos
+        ..clear()
+        ..addAll([
+          Ingreso(
+            descripcion: 'Nómina diciembre',
+            importe: 1850,
+            categoria: 'Salario',
+            fecha: DateTime(2026, 12, 1),
+            cobrado: true,
+          ),
+          Ingreso(
+            descripcion: 'Alquiler garaje',
+            importe: 150,
+            categoria: 'Alquileres',
+            fecha: DateTime(2026, 12, 5),
+            cobrado: true,
+          ),
+          Ingreso(
+            descripcion: 'Dividendos',
+            importe: 75.50,
+            categoria: 'Inversiones',
+            fecha: DateTime(2026, 12, 10),
+            cobrado: false,
+          ),
+          Ingreso(
+            descripcion: 'Regalo cumpleaños',
+            importe: 100,
+            categoria: 'Regalos',
+            fecha: DateTime(2026, 12, 12),
+            cobrado: true,
+          ),
+        ]);
+      _gastos
+        ..clear()
+        ..addAll([
+          Gasto(
+            descripcion: 'Alquiler',
+            importe: 650,
+            categoria: 'Vivienda',
+            fecha: DateTime(2026, 12, 2),
+            pagado: true,
+          ),
+          Gasto(
+            descripcion: 'Compra supermercado',
+            importe: 92.35,
+            categoria: 'Alimentación',
+            fecha: DateTime(2026, 12, 8),
+            pagado: true,
+          ),
+          Gasto(
+            descripcion: 'Metro mensual',
+            importe: 54,
+            categoria: 'Transporte',
+            fecha: DateTime(2026, 12, 11),
+            pagado: false,
+          ),
+          Gasto(
+            descripcion: 'Suscripción streaming',
+            importe: 15.99,
+            categoria: 'Ocio',
+            fecha: DateTime(2026, 12, 15),
+            pagado: false,
+          ),
+        ]);
+    });
+  }
+
+  void _vaciarDatos() {
+    setState(() {
+      _gastos.clear();
+      _ingresos.clear();
+    });
+  }
+
+  Future<void> _confirmarSalir() async {
+    final salir = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Salir de la aplicación'),
+        content: const Text('¿Seguro que deseas cerrar Control de Gastos?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Salir'),
+          ),
+        ],
+      ),
+    );
+    if (salir == true && mounted) {
+      SystemNavigator.pop();
+    }
+  }
 
   Future<void> _crearMovimiento({required bool esIngreso}) async {
     final movimiento = await Navigator.push<Movimiento>(
@@ -158,11 +289,12 @@ class _InicioPageState extends State<InicioPage> {
   Widget _buildBody() {
     return switch (_selectedIndex) {
       0 => Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const SizedBox(height: 20),
               const Icon(
                 Icons.account_balance_wallet,
                 size: 80,
@@ -185,13 +317,14 @@ class _InicioPageState extends State<InicioPage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20, color: Color(0xFF7A6248)),
               ),
-              const SizedBox(height: 100),
+              const SizedBox(height: 50),
               Image.asset(
                 'assests/images/logoinicio.png',
                 width: 180,
                 height: 180,
                 fit: BoxFit.cover,
               ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
@@ -225,6 +358,15 @@ class _InicioPageState extends State<InicioPage> {
                   _ => 'Control de Gastos',
                 }),
                 foregroundColor: const Color(0xFFF4F0DC),
+                actions: _selectedIndex == 0
+                    ? [
+                        IconButton(
+                          tooltip: 'Salir',
+                          icon: const Icon(Icons.exit_to_app),
+                          onPressed: _confirmarSalir,
+                        ),
+                      ]
+                    : null,
                 bottom: _selectedIndex == 3
                     ? const TabBar(
                         labelColor: Colors.white,
@@ -254,9 +396,21 @@ class _InicioPageState extends State<InicioPage> {
           showSelectedLabels: true,
           showUnselectedLabels: true,
           onTap: (index) {
-            setState(() {
-              _selectedIndex = index;
-            });
+            if (index == 4) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AjustesPage(
+                    modoOscuro: widget.modoOscuro,
+                    onCambiarModoOscuro: widget.onCambiarModoOscuro,
+                    onCargarDatosPrueba: _cargarDatosPrueba,
+                    onVaciarDatos: _vaciarDatos,
+                  ),
+                ),
+              );
+              return;
+            }
+            setState(() => _selectedIndex = index);
           },
           items: const [
             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Inicio'),
